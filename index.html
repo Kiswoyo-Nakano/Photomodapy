@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photomodapy Studio - Jasa Foto Makanan & Kuliner Profesional</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            900: '#7c2d12',
+                        },
+                        dark: {
+                            800: '#1c1917',
+                            900: '#0c0a09',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(12, 10, 9, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.15), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(124, 45, 18, 0.2), transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-stone-200 font-sans selection:bg-brand-500 selection:text-white antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-stone-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-brand-600/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="camera" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight text-white block leading-none">Photo<span class="text-brand-500">modapy</span></span>
+                        <span class="text-[10px] uppercase tracking-widest text-stone-400 font-semibold">Food Photography</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-medium text-stone-300 hover:text-brand-500 transition-colors">Beranda</a>
+                    <a href="#keunggulan" class="text-sm font-medium text-stone-300 hover:text-brand-500 transition-colors">Mengapa Kami</a>
+                    <a href="#portofolio" class="text-sm font-medium text-stone-300 hover:text-brand-500 transition-colors">Portofolio</a>
+                    <a href="#layanan" class="text-sm font-medium text-stone-300 hover:text-brand-500 transition-colors">Layanan</a>
+                    <a href="#harga" class="text-sm font-medium text-stone-300 hover:text-brand-500 transition-colors">Kalkulator Biaya</a>
+                    <a href="#testimoni" class="text-sm font-medium text-stone-300 hover:text-brand-500 transition-colors">Testimoni</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#kontak" class="bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-500 hover:to-amber-500 text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-brand-600/20 hover:shadow-brand-600/40 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        <span>Konsultasi Gratis</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-stone-300 hover:text-white focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-900 border-b border-stone-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#beranda" class="block px-3 py-2 text-base font-medium text-stone-300 hover:text-brand-500 rounded-lg hover:bg-stone-800">Beranda</a>
+            <a href="#keunggulan" class="block px-3 py-2 text-base font-medium text-stone-300 hover:text-brand-500 rounded-lg hover:bg-stone-800">Mengapa Kami</a>
+            <a href="#portofolio" class="block px-3 py-2 text-base font-medium text-stone-300 hover:text-brand-500 rounded-lg hover:bg-stone-800">Portofolio</a>
+            <a href="#layanan" class="block px-3 py-2 text-base font-medium text-stone-300 hover:text-brand-500 rounded-lg hover:bg-stone-800">Layanan</a>
+            <a href="#harga" class="block px-3 py-2 text-base font-medium text-stone-300 hover:text-brand-500 rounded-lg hover:bg-stone-800">Kalkulator Biaya</a>
+            <a href="#testimoni" class="block px-3 py-2 text-base font-medium text-stone-300 hover:text-brand-500 rounded-lg hover:bg-stone-800">Testimoni</a>
+            <a href="https://wa.me/6281316097732" target="_blank" class="block w-full text-center bg-brand-600 text-white font-semibold py-3 rounded-xl mt-4">Konsultasi via WhatsApp</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden hero-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-500 text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Spesialis Commercial Food Photography</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+                        Buat Menu Anda Terlihat <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-amber-400">Begitu Menggiurkan</span> & Tingkatkan Penjualan
+                    </h1>
+
+                    <p class="text-stone-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Kami membantu Restoran, Kafe, dan UMKM Kuliner menghadirkan foto menu kelas profesional yang terbukti meningkatkan konversi penjualan di GoFood, GrabFood, Instagram & Menu Book.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#kontak" class="w-full sm:w-auto bg-gradient-to-r from-brand-600 to-amber-600 hover:from-brand-500 hover:to-amber-500 text-white font-bold text-base px-8 py-4 rounded-xl shadow-xl shadow-brand-600/30 hover:shadow-brand-600/50 transition-all transform hover:-translate-y-1 text-center flex items-center justify-center gap-3">
+                            <span>Foto Menu Sekarang</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#portofolio" class="w-full sm:w-auto bg-stone-800/80 hover:bg-stone-800 text-stone-200 border border-stone-700 font-semibold text-base px-8 py-4 rounded-xl transition-all text-center flex items-center justify-center gap-2">
+                            <i data-lucide="eye" class="w-5 h-5 text-brand-500"></i>
+                            <span>Lihat Portofolio</span>
+                        </a>
+                    </div>
+
+                    <!-- Client Trust Icons -->
+                    <div class="pt-8 border-t border-stone-800/80 grid grid-cols-3 gap-4 text-center sm:text-left">
+                        <div>
+                            <p class="font-bold text-2xl text-white font-serif">250+</p>
+                            <p class="text-xs text-stone-400">Partner Restoran & UMKM</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-2xl text-white font-serif">4.500+</p>
+                            <p class="text-xs text-stone-400">Foto Menu Dihasilkan</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-2xl text-white font-serif">99.8%</p>
+                            <p class="text-xs text-stone-400">Kepuasan Klien</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Hero Image Grid -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Main Hero Image Card -->
+                        <div class="relative rounded-2xl overflow-hidden border border-stone-700/60 shadow-2xl group">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Commercial Food Photography Burger" 
+                                 class="w-full h-[420px] object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-80"></div>
+                            
+                            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-stone-900/80 backdrop-blur-md border border-stone-700/50 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-lg bg-brand-500/20 text-brand-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="utensils" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold">Studi Kasus Klien</p>
+                                    <p class="text-sm font-bold text-white">Omset Burger Smash Naik 320% Setelah Foto Ulang Menu</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 1 -->
+                        <div class="absolute -top-6 -left-6 bg-stone-800 border border-stone-700 p-3 rounded-xl shadow-xl hidden sm:flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-white">Food Stylist Included</p>
+                                <p class="text-[10px] text-stone-400">Properti & Penataan Menu Lengkap</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="absolute -bottom-6 -right-6 bg-stone-800 border border-stone-700 p-3 rounded-xl shadow-xl hidden sm:flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-white">Selesai 48 Jam</p>
+                                <p class="text-[10px] text-stone-400">Hasil High-Resolution Siap Cetak</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Section -->
+    <section id="keunggulan" class="py-20 bg-stone-900/60 border-y border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Mengapa Memilih Photomodapy</h2>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-white">Bukan Sekadar Ambil Foto, Kami Menciptakan Daya Tarik Rasa</p>
+                <p class="text-stone-400 mt-4">Foto makanan yang baik memicu selera makan bahkan sebelum pelanggan mencicipinya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-stone-800/40 border border-stone-800 hover:border-brand-500/50 p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-brand-500/10 text-brand-500 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="chef-hat" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Professional Food Stylist</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Tim food stylist khusus yang menata setiap detail bahan, pencahayaan, dan embun agar makanan terlihat lezat & segar.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-stone-800/40 border border-stone-800 hover:border-brand-500/50 p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-amber-500/10 text-amber-500 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Peralatan Lighting Studio</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Menggunakan pencahayaan studio tingkat tinggi untuk menyoroti tekstur renyah, kelelehan keju, dan warna alami makanan.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-stone-800/40 border border-stone-800 hover:border-brand-500/50 p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-500 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Optimasi Online Delivery</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Format foto disesuaikan dengan standar rasio GoFood, GrabFood, ShopeeFood, dan catalog e-commerce.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-stone-800/40 border border-stone-800 hover:border-brand-500/50 p-6 rounded-2xl transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-rose-500/10 text-rose-500 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="images" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Koleksi Properti Lengkap</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Ribuan koleksi piring rustik, serbet kain, talenan kayu, background marble, dan ornamen yang siap dipakai tanpa biaya tambahan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portofolio Section -->
+    <section id="portofolio" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Galeri Karya</h2>
+                    <p class="font-serif text-3xl sm:text-4xl font-bold text-white">Hasil Foto Terkini Klien Kami</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-brand-600 text-white transition-all">Semua</button>
+                    <button data-filter="main" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all">Main Course</button>
+                    <button data-filter="drinks" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all">Minuman</button>
+                    <button data-filter="dessert" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all">Dessert & Bakery</button>
+                    <button data-filter="street" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 transition-all">Street Food / UMKM</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                
+                <!-- Item 1: Main Course -->
+                <div class="portfolio-item main group relative rounded-2xl overflow-hidden bg-stone-800 border border-stone-800 h-80">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Ribs Steak" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-brand-500 text-xs font-bold tracking-wider uppercase mb-1">Main Course</span>
+                        <h4 class="text-white font-bold text-lg">Smoked BBQ Ribs Premium</h4>
+                        <p class="text-stone-400 text-xs mt-1">Klien: Meat & Grill Co.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Drinks -->
+                <div class="portfolio-item drinks group relative rounded-2xl overflow-hidden bg-stone-800 border border-stone-800 h-80">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80" alt="Iced Coffee Mojito" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-amber-500 text-xs font-bold tracking-wider uppercase mb-1">Minuman</span>
+                        <h4 class="text-white font-bold text-lg">Artisanal Citrus Mocktail</h4>
+                        <p class="text-stone-400 text-xs mt-1">Klien: Kopi & Senja Cafe</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Dessert -->
+                <div class="portfolio-item dessert group relative rounded-2xl overflow-hidden bg-stone-800 border border-stone-800 h-80">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Chocolate Cake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-rose-500 text-xs font-bold tracking-wider uppercase mb-1">Dessert & Bakery</span>
+                        <h4 class="text-white font-bold text-lg">Dark Chocolate Lava Cake</h4>
+                        <p class="text-stone-400 text-xs mt-1">Klien: Sweet Tooth Patisserie</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Main Course (Japanese Ramen) -->
+                <div class="portfolio-item main group relative rounded-2xl overflow-hidden bg-stone-800 border border-stone-800 h-80">
+                    <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80" alt="Ramen Bowl" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-brand-500 text-xs font-bold tracking-wider uppercase mb-1">Main Course</span>
+                        <h4 class="text-white font-bold text-lg">Tonkotsu Ramen Authentic</h4>
+                        <p class="text-stone-400 text-xs mt-1">Klien: Ichiraku Ramen Bar</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Street Food -->
+                <div class="portfolio-item street group relative rounded-2xl overflow-hidden bg-stone-800 border border-stone-800 h-80">
+                    <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80" alt="Ayam Geprek" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-emerald-500 text-xs font-bold tracking-wider uppercase mb-1">Street Food / UMKM</span>
+                        <h4 class="text-white font-bold text-lg">Ayam Geprek Sambal Korek</h4>
+                        <p class="text-stone-400 text-xs mt-1">Klien: Geprek Pedas Juara</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Drinks -->
+                <div class="portfolio-item drinks group relative rounded-2xl overflow-hidden bg-stone-800 border border-stone-800 h-80">
+                    <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=700&q=80" alt="Matcha Latte" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-amber-500 text-xs font-bold tracking-wider uppercase mb-1">Minuman</span>
+                        <h4 class="text-white font-bold text-lg">Iced Japanese Matcha Latte</h4>
+                        <p class="text-stone-400 text-xs mt-1">Klien: Zen Tea House</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Kami Section -->
+    <section id="layanan" class="py-20 bg-stone-900/80 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Layanan Utama</h2>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-white">Solusi Visual Komprehensif Bisnis Kuliner</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-stone-800/60 p-8 rounded-3xl border border-stone-700/50 hover:border-brand-500 transition-all">
+                    <div class="w-14 h-14 bg-brand-600/20 text-brand-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="camera" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Foto Menu & Catalog</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed mb-6">Foto beresolusi tinggi dengan angle terbaik untuk buku menu fisik, neon box banner, dan aplikasi pesan antar online.</p>
+                    <ul class="space-y-2 text-xs text-stone-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Flatlay & Eye-Level Lighting</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Editing Retouching Kompleks</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Format JPEG / PNG Transparan</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-stone-800/60 p-8 rounded-3xl border border-stone-700/50 hover:border-brand-500 transition-all relative overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-brand-500 text-white text-[10px] uppercase font-bold px-3 py-1 rounded-full">Populer</div>
+                    <div class="w-14 h-14 bg-amber-500/20 text-amber-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="video" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Video Reels & TikTok Konten</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed mb-6">Video pendek vertikal (ASMR, proses masak, pouring drink, cheese pull) untuk menggaet pengunjung di sosial media.</p>
+                    <ul class="space-y-2 text-xs text-stone-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i> Cinematics Slow Motion 4K</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i> Audio Editing & Sound Effects</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500"></i> Format 9:16 Instagram/TikTok</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-stone-800/60 p-8 rounded-3xl border border-stone-700/50 hover:border-brand-500 transition-all">
+                    <div class="w-14 h-14 bg-emerald-500/20 text-emerald-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="package" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Foto Kemasan / Product Packaging</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed mb-6">Khusus produk makanan kemasan, frozen food, snack UMKM, dan minuman botolan siap jual di marketplace.</p>
+                    <ul class="space-y-2 text-xs text-stone-300">
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Conceptual Lifestyle Shots</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Isolation Clean White BG</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i> Banner Promo Ready</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Workflow Steps -->
+            <div class="mt-20 border-t border-stone-800 pt-16">
+                <h3 class="text-center font-serif text-2xl font-bold text-white mb-12">4 Langkah Mudah Alur Kerja Kami</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-stone-800 rounded-full border border-stone-700 flex items-center justify-center font-bold text-brand-500 mx-auto mb-4 text-lg">1</div>
+                        <h4 class="font-bold text-white mb-1 text-sm">Konsultasi Concept</h4>
+                        <p class="text-xs text-stone-400">Diskusi tema moodboard, jumlah menu, dan lokasi sesi pemotretan.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-stone-800 rounded-full border border-stone-700 flex items-center justify-center font-bold text-brand-500 mx-auto mb-4 text-lg">2</div>
+                        <h4 class="font-bold text-white mb-1 text-sm">Sesi Photoshoot</h4>
+                        <p class="text-xs text-stone-400">Penyusunan properti & penataan makanan oleh Food Stylist kami.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-stone-800 rounded-full border border-stone-700 flex items-center justify-center font-bold text-brand-500 mx-auto mb-4 text-lg">3</div>
+                        <h4 class="font-bold text-white mb-1 text-sm">Retouching & Editing</h4>
+                        <p class="text-xs text-stone-400">Proses color grading profesional agar makanan makin menggoda.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-stone-800 rounded-full border border-stone-700 flex items-center justify-center font-bold text-brand-500 mx-auto mb-4 text-lg">4</div>
+                        <h4 class="font-bold text-white mb-1 text-sm">Serah Terima High-Res</h4>
+                        <p class="text-xs text-stone-400">File dikirim via Google Drive dalam bentuk High-Res & Ready for Web.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Price Calculator & Packages Section -->
+    <section id="harga" class="py-24 bg-stone-900 border-b border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Transparan & Terjangkau</h2>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-white">Simulasi & Kalkulator Biaya Foto</p>
+                <p class="text-stone-400 text-sm mt-3">Sesuaikan budget dan kebutuhan menu usaha kuliner Anda secara fleksibel.</p>
+            </div>
+
+            <!-- Calculator Interactive Box -->
+            <div class="bg-gradient-to-b from-stone-800/80 to-stone-900 border border-stone-700 p-6 sm:p-10 rounded-3xl max-w-4xl mx-auto shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Controls -->
+                    <div class="md:col-span-7 space-y-6">
+                        <!-- Menu Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-semibold text-stone-200">Jumlah Menu Makanan / Minuman</label>
+                                <span id="menu-count-label" class="text-brand-500 font-bold text-lg">10 Menu</span>
+                            </div>
+                            <input type="range" id="menu-slider" min="5" max="50" step="5" value="10" 
+                                   class="w-full h-2 bg-stone-700 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                            <div class="flex justify-between text-[10px] text-stone-500 mt-1">
+                                <span>5 Menu</span>
+                                <span>25 Menu</span>
+                                <span>50+ Menu</span>
+                            </div>
+                        </div>
+
+                        <!-- Add-ons Checkboxes -->
+                        <div class="space-y-3 pt-2">
+                            <label class="text-sm font-semibold text-stone-200 block">Layanan Tambahan (Add-Ons)</label>
+                            
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-stone-800/50 border border-stone-700 cursor-pointer hover:border-stone-600 transition-all">
+                                <input type="checkbox" id="addon-stylist" checked class="w-4 h-4 rounded text-brand-600 bg-stone-700 border-stone-600 focus:ring-brand-500">
+                                <div class="flex-1">
+                                    <p class="text-xs font-semibold text-white">Food Stylist & Properti Theme</p>
+                                    <p class="text-[10px] text-stone-400">Penataan khusus dengan tableware & garnish</p>
+                                </div>
+                                <span class="text-xs text-brand-400 font-semibold">+Rp 300rb</span>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-stone-800/50 border border-stone-700 cursor-pointer hover:border-stone-600 transition-all">
+                                <input type="checkbox" id="addon-reels" class="w-4 h-4 rounded text-brand-600 bg-stone-700 border-stone-600 focus:ring-brand-500">
+                                <div class="flex-1">
+                                    <p class="text-xs font-semibold text-white">3x Video Short / Reels (ASMR/Pouring)</p>
+                                    <p class="text-[10px] text-stone-400">Video durasi 15-30 detik beresolusi HD</p>
+                                </div>
+                                <span class="text-xs text-brand-400 font-semibold">+Rp 450rb</span>
+                            </label>
+
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-stone-800/50 border border-stone-700 cursor-pointer hover:border-stone-600 transition-all">
+                                <input type="checkbox" id="addon-location" class="w-4 h-4 rounded text-brand-600 bg-stone-700 border-stone-600 focus:ring-brand-500">
+                                <div class="flex-1">
+                                    <p class="text-xs font-semibold text-white">Pemotretan On-Location (Restoran Anda)</p>
+                                    <p class="text-[10px] text-stone-400">Tim kami membawa lighting studio ke lokasi Anda</p>
+                                </div>
+                                <span class="text-xs text-brand-400 font-semibold">+Rp 250rb</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Output Card -->
+                    <div class="md:col-span-5 bg-stone-950 p-6 rounded-2xl border border-stone-800 text-center flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Estimasi Total Biaya</span>
+                            <div class="mt-4 mb-2">
+                                <span id="total-price" class="font-serif text-3xl sm:text-4xl font-extrabold text-white">Rp 950.000</span>
+                            </div>
+                            <p class="text-xs text-stone-400 leading-relaxed">Termasuk editan retouching high-resolution & garansi revisi 2x.</p>
+                        </div>
+
+                        <div class="mt-8">
+                            <a id="calc-booking-btn" href="#kontak" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-brand-600/30 transition-all flex items-center justify-center gap-2 text-sm">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                <span>Booking Estimasi Ini</span>
+                            </a>
+                            <p class="text-[10px] text-stone-500 mt-2">*Harga akhir dapat menyesuaikan tingkat kesulitan menu</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Testimoni Klien Section -->
+    <section id="testimoni" class="py-24 bg-stone-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Kisah Sukses Partner</h2>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-white">Apa Kata Pemilik Usaha Kuliner?</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-stone-800/50 p-6 rounded-2xl border border-stone-800 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm leading-relaxed italic">
+                            "Sejak foto menu GoFood kami diganti dengan foto dari Photomodapy, pemesanan harian naik hampir 3 kali lipat. Hasil lighting-nya bikin rice bowl kami kelihatan menggoda banget!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-6 mt-6 border-t border-stone-800">
+                        <div class="w-10 h-10 rounded-full bg-brand-500/20 text-brand-500 font-bold flex items-center justify-center text-sm">B</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Budi Santoso</h4>
+                            <p class="text-xs text-stone-400">Owner Ricebowl Dapur Nyonya</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-stone-800/50 p-6 rounded-2xl border border-stone-800 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm leading-relaxed italic">
+                            "Food stylist-nya sangat cekatan! Properti kayu dan lighting-nya pas banget sama konsep cafe kami yang natural. Video Reels ASMR-nya juga FYP di TikTok!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-6 mt-6 border-t border-stone-800">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-500 font-bold flex items-center justify-center text-sm">S</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Siti Rahma</h4>
+                            <p class="text-xs text-stone-400">Founder Mood Coffee & Bakery</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-stone-800/50 p-6 rounded-2xl border border-stone-800 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex text-amber-400 gap-1">
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                        </div>
+                        <p class="text-stone-300 text-sm leading-relaxed italic">
+                            "Pelayanan cepat, komunikatif, dan pengerjaan tepat waktu 2 hari. Pengiriman file rapi via Google Drive. Sangat direkomendasikan untuk usaha resto baru!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-6 mt-6 border-t border-stone-800">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-500 font-bold flex items-center justify-center text-sm">H</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">Hendra Wijaya</h4>
+                            <p class="text-xs text-stone-400">Manager Seared Steakhouse</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-stone-900 border-t border-stone-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Tanya Jawab</h2>
+                <p class="font-serif text-3xl font-bold text-white">Pertanyaan Sering Diajukan (FAQ)</p>
+            </div>
+
+            <div class="space-y-4" id="faq-accordion">
+                <!-- FAQ 1 -->
+                <div class="bg-stone-800/60 rounded-xl border border-stone-700/60 overflow-hidden">
+                    <button class="faq-btn w-full p-5 text-left font-semibold text-white flex justify-between items-center focus:outline-none">
+                        <span>Apakah foto dilakukan di lokasi resto kami atau di studio?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-stone-400 text-sm leading-relaxed border-t border-stone-700/40 pt-3">
+                        Bisa dua-duanya! Kami melayani sesi foto *On-Location* di restoran/kafe Anda (tim kami membawa lighting & studio portable), maupun pengiriman sampel produk makanan kemasan/frozen food ke Studio kami.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-stone-800/60 rounded-xl border border-stone-700/60 overflow-hidden">
+                    <button class="faq-btn w-full p-5 text-left font-semibold text-white flex justify-between items-center focus:outline-none">
+                        <span>Siapa yang menyediakan piring, garnish, dan properti pendukung?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-stone-400 text-sm leading-relaxed border-t border-stone-700/40 pt-3">
+                        Kami menyediakan koleksi properti dasar seperti piring rustik, alas kayu/marble, serbet, dan cutlery. Klien hanya perlu menyiapkan masakan/menu utama dan bahan garnish segar tambahan (seperti daun peterseli, irisan lemon, dll).
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-stone-800/60 rounded-xl border border-stone-700/60 overflow-hidden">
+                    <button class="faq-btn w-full p-5 text-left font-semibold text-white flex justify-between items-center focus:outline-none">
+                        <span>Berapa lama proses pengerjaan dan penyerahan file foto?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-stone-400 text-sm leading-relaxed border-t border-stone-700/40 pt-3">
+                        Proses editing & retouching standar membutuhkan waktu 2 hingga 4 hari kerja setelah pemotretan selesai. File dikirimkan dalam resolusi tinggi (siap cetak) dan versi terkompresi (siap upload web/GoFood).
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-stone-800/60 rounded-xl border border-stone-700/60 overflow-hidden">
+                    <button class="faq-btn w-full p-5 text-left font-semibold text-white flex justify-between items-center focus:outline-none">
+                        <span>Apakah ada revisi jika hasil foto kurang sesuai?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-stone-400 text-sm leading-relaxed border-t border-stone-700/40 pt-3">
+                        Ya, kami memberikan garansi 2x revisi minor untuk perbaikan warna, pencahayaan, atau pencropan foto.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Booking Section -->
+    <section id="kontak" class="py-24 relative hero-gradient border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Mulai Konsultasi</h2>
+                        <p class="font-serif text-3xl sm:text-4xl font-bold text-white">Siap Mengubah Tampilan Menu Anda?</p>
+                        <p class="text-stone-400 mt-4 text-sm leading-relaxed">
+                            Hubungi tim kami untuk mendiskusikan konsep visual menu restoran Anda. Jadwalkan sesi pemotretan sekarang sebelum antrean penuh.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <a href="https://wa.me/6281316097732" target="_blank" class="flex items-start gap-4 group">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0 group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-400 font-semibold uppercase">WhatsApp Direct</p>
+                                <p class="text-white font-bold text-sm group-hover:text-brand-500 transition-colors">+62 813-1609-7732</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-400 font-semibold uppercase">Email Studio</p>
+                                <p class="text-white font-bold text-sm">hello@photomodapy.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-400 font-semibold uppercase">Alamat Studio</p>
+                                <p class="text-white font-bold text-sm">Jl. Culinary Creative No. 88, Jaksel / Tangsel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Form Generator -->
+                <div class="lg:col-span-7 bg-stone-800/80 p-8 sm:p-10 rounded-3xl border border-stone-700 shadow-xl">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                        <i data-lucide="send" class="w-5 h-5 text-brand-500"></i>
+                        <span>Formulir Booking / Fast Response</span>
+                    </h3>
+
+                    <form id="wa-booking-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-semibold text-stone-300 block mb-1">Nama Lengkap / Pemilik</label>
+                                <input type="text" id="form-name" required placeholder="Contoh: Budi" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-stone-300 block mb-1">Nama Usaha Kuliner</label>
+                                <input type="text" id="form-business" required placeholder="Contoh: Cafe Kopi Senja" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-semibold text-stone-300 block mb-1">Perkiraan Jumlah Menu</label>
+                                <select id="form-qty" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                                    <option value="5-10 Menu">5 - 10 Menu</option>
+                                    <option value="11-20 Menu">11 - 20 Menu</option>
+                                    <option value="21-35 Menu">21 - 35 Menu</option>
+                                    <option value="35+ Menu">Lebih dari 35 Menu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-stone-300 block mb-1">Rencana Sesi Foto</label>
+                                <input type="date" id="form-date" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-semibold text-stone-300 block mb-1">Catatan Tambahan / Konsep</label>
+                            <textarea id="form-notes" rows="3" placeholder="Ceritakan konsep makanan Anda atau kebutuhan khusus lainnya..." class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-500 transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-xl shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 text-base">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Kirim via WhatsApp (Fast Response)</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-stone-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-serif text-xl font-bold text-white">Photo<span class="text-brand-500">modapy</span> Studio</span>
+                </div>
+
+                <p class="text-xs text-stone-500 text-center">
+                    &copy; 2026 Photomodapy Studio. Hak Cipta Dilindungi. Solusi Foto Makanan & Kuliner Profesional.
+                </p>
+
+                <div class="flex items-center gap-4">
+                    <a href="#" class="w-9 h-9 rounded-full bg-stone-800 hover:bg-brand-600 text-stone-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-stone-800 hover:bg-brand-600 text-stone-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i data-lucide="youtube" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-stone-800 hover:bg-brand-600 text-stone-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i data-lucide="facebook" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Portfolio Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-600', 'text-white', 'active');
+                    b.classList.add('bg-stone-800', 'text-stone-300');
+                });
+
+                // Add active to clicked
+                btn.classList.add('bg-brand-600', 'text-white', 'active');
+                btn.classList.remove('bg-stone-800', 'text-stone-300');
+
+                const filter = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.classList.contains(filter)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Interactive Price Calculator
+        const menuSlider = document.getElementById('menu-slider');
+        const menuCountLabel = document.getElementById('menu-count-label');
+        const addonStylist = document.getElementById('addon-stylist');
+        const addonReels = document.getElementById('addon-reels');
+        const addonLocation = document.getElementById('addon-location');
+        const totalPriceEl = document.getElementById('total-price');
+
+        function calculatePrice() {
+            const menuCount = parseInt(menuSlider.value);
+            menuCountLabel.textContent = `${menuCount} Menu`;
+
+            // Base price calculation: Rp 50.000 per menu
+            let basePrice = menuCount * 50000;
+            
+            // Add-ons
+            let stylistPrice = addonStylist.checked ? 300000 : 0;
+            let reelsPrice = addonReels.checked ? 450000 : 0;
+            let locationPrice = addonLocation.checked ? 250000 : 0;
+
+            let grandTotal = basePrice + stylistPrice + reelsPrice + locationPrice;
+
+            // Format to IDR Currency
+            totalPriceEl.textContent = new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                maximumFractionDigits: 0
+            }).format(grandTotal);
+        }
+
+        menuSlider.addEventListener('input', calculatePrice);
+        addonStylist.addEventListener('change', calculatePrice);
+        addonReels.addEventListener('change', calculatePrice);
+        addonLocation.addEventListener('change', calculatePrice);
+
+        // Run initial calculation on page load
+        calculatePrice();
+
+        // FAQ Accordion Toggle
+        const faqBtns = document.querySelectorAll('.faq-btn');
+
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('[data-lucide="chevron-down"]');
+
+                // Toggle visibility
+                content.classList.toggle('hidden');
+
+                // Rotate Icon
+                if (content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // WhatsApp Form Handling
+        const bookingForm = document.getElementById('wa-booking-form');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('form-name').value;
+            const business = document.getElementById('form-business').value;
+            const qty = document.getElementById('form-qty').value;
+            const date = document.getElementById('form-date').value || 'Belum Ditentukan';
+            const notes = document.getElementById('form-notes').value || '-';
+
+            const waNumber = '6281316097732'; // Target WhatsApp number
+            const message = `Halo Photomodapy Studio, saya ingin konsultasi/booking foto makanan:%0A%0A` +
+                            `• *Nama:* ${encodeURIComponent(name)}%0A` +
+                            `• *Nama Usaha:* ${encodeURIComponent(business)}%0A` +
+                            `• *Jumlah Menu:* ${encodeURIComponent(qty)}%0A` +
+                            `• *Rencana Tanggal:* ${encodeURIComponent(date)}%0A` +
+                            `• *Catatan:* ${encodeURIComponent(notes)}`;
+
+            window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
+        });
+    </script>
+</body>
+</html>
